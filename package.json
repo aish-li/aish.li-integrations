@@ -1,0 +1,12 @@
+{
+  "name": "aish-li-integrations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node --check examples/api/stream-response.mjs && bash -n examples/api/conversational-form.sh"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}
