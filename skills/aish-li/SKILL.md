@@ -82,6 +82,7 @@ Key protocol notes:
 
 ## 5. Live Documentation & Schemas
 
+- [Integrations & Examples Guide](https://aish.li/en/docs/integrations)
 - LLM Discovery: [Index](https://aish.li/llms.txt) and [Full](https://aish.li/llms-full.txt)
 - [OpenAPI 3.1 Specification](https://aish.li/openapi/api.yaml)
 - [Interactive API Explorer](https://aish.li/en/docs/api)

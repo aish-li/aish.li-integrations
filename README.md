@@ -5,6 +5,7 @@ Starter embed examples, REST/SSE API snippets, and AI coding agent skills for **
 Helpful platform links:
 
 - [AIsh.li Platform](https://aish.li)
+- [Integrations & Examples Docs](https://aish.li/en/docs/integrations)
 - [Interactive REST API Docs (OpenAPI)](https://aish.li/en/docs/api)
 - [Domain Solutions](https://aish.li/en/solutions)
 - [Multimodal Gemini Token Cost Calculator](https://aish.li/en/cost/tokens)
