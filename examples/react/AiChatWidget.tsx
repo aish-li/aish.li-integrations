@@ -1,3 +1,5 @@
+// Also published as an official zero-dependency package: npm install @aish-li/react
+// See packages/react/ in this repository.
 import { useEffect, type DetailedHTMLProps, type HTMLAttributes } from "react";
 
 const WIDGET_SCRIPT_SRC = "https://widget.aish.li/widget.js";
@@ -17,6 +19,9 @@ export interface AiChatWidgetProps {
 
   /** Control the session history menu button ("on" | "off"). */
   history?: "on" | "off";
+
+  /** Pre-recorded offline demo JSON filename, e.g. "restaurant.en.json". */
+  demo?: string;
 }
 
 type AiChatElementProps = DetailedHTMLProps<
@@ -28,6 +33,7 @@ type AiChatElementProps = DetailedHTMLProps<
   max?: string;
   dock?: string;
   history?: "on" | "off";
+  demo?: string;
 };
 
 declare module "react" {
@@ -56,6 +62,7 @@ export function AiChatWidget({
   max = false,
   dock = false,
   history,
+  demo,
 }: AiChatWidgetProps) {
   useEffect(() => {
     const existing = document.querySelector(
@@ -78,6 +85,7 @@ export function AiChatWidget({
       max={max ? "" : undefined}
       dock={dock ? "" : undefined}
       history={history}
+      demo={demo}
     />
   );
 }

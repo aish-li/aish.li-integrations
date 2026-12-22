@@ -32,8 +32,14 @@ Before deploying to production, whitelist your site origin under [Widget Sites](
 | `dock`    | Docks the expanded widget as a full-height right-hand side panel on desktop screens (`>= 1024px`), shifting page content left instead of overlapping.              |
 | `history` | Shows the session history menu button (`history`, `history="on"`, or `history="off"`).                                                                             |
 
+## Official Packages & Plugins
+
+- **React / Next.js (`@aish-li/react`)**: `npm install @aish-li/react` — SSR-safe wrapper with full JSX types in [`packages/react`](packages/react).
+- **WordPress Plugin**: [AI Chat Widget & Forms by AIsh.li](https://github.com/aish-li/ai-chat-widget-forms-wordpress-plugin) — settings page, sitewide footer embed, and `[aish_chat]` shortcode (`GPL-2.0-or-later`).
+
 ## Repository Contents
 
+- [`packages/react/`](packages/react/) — Publishable `@aish-li/react` npm package (ESM, CJS, TypeScript types, unit tests).
 - [`examples/html/index.html`](examples/html/index.html) — Minimal static HTML5 page embedding `<ai-chat agent="demo/restaurant" dock open>`.
 - [`examples/react/AiChatWidget.tsx`](examples/react/AiChatWidget.tsx) — TypeScript React wrapper component with `<ai-chat>` JSX typing and idempotent script loading.
 - [`examples/api/stream-response.mjs`](examples/api/stream-response.mjs) — Zero-dependency Node.js 20+ ESM example streaming OpenResponses SSE output from `POST https://api.aish.li/v1/responses`.

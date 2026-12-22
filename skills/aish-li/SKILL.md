@@ -34,7 +34,17 @@ Use this skill when adding an embeddable AI chat widget, streaming AI agent resp
 
 ### React / Next.js / TypeScript Wrapper
 
-Load `https://widget.aish.li/widget.js` once inside `useEffect` (or your framework's client-only mount hook) and declare the `'ai-chat'` intrinsic JSX element so TypeScript validates `agent`, `open`, `max`, `dock`, and `history` attributes cleanly. Pass boolean HTML attributes as `open ? '' : undefined` so false attributes are omitted from the DOM.
+Install the official zero-dependency package:
+
+```bash
+npm install @aish-li/react
+```
+
+Or load `https://widget.aish.li/widget.js` once inside `useEffect` (or your framework's client-only mount hook) and declare the `'ai-chat'` intrinsic JSX element so TypeScript validates `agent`, `open`, `max`, `dock`, `history`, and `demo` attributes cleanly. Pass boolean HTML attributes as `open ? '' : undefined` so false attributes are omitted from the DOM.
+
+### WordPress
+
+Use the official **[AI Chat Widget & Forms by AIsh.li](https://github.com/aish-li/ai-chat-widget-forms-wordpress-plugin)** plugin (`[aish_chat]` shortcode and sitewide footer embed) or paste the 2-tag HTML snippet.
 
 ### Vue / Astro
 

@@ -2,11 +2,17 @@
   "name": "aish-li-integrations",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "build": "tsc --noEmit && node --check examples/api/stream-response.mjs && bash -n examples/api/conversational-form.sh"
+    "build": "tsc --noEmit && node --check examples/api/stream-response.mjs && bash -n examples/api/conversational-form.sh && npm --workspace=@aish-li/react run build",
+    "test": "npm --workspace=@aish-li/react test"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
   }
 }

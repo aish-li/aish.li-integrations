@@ -1,0 +1,52 @@
+{
+  "name": "@aish-li/react",
+  "version": "0.1.0",
+  "description": "Official React component wrapper for the AIsh.li <ai-chat> embeddable AI chat widget and JSON Schema conversational forms.",
+  "license": "MIT",
+  "author": "AIsh.li <support@aish.li>",
+  "homepage": "https://aish.li/en/docs/widget",
+  "bugs": {
+    "url": "https://github.com/aish-li/aish.li-integrations/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aish-li/aish.li-integrations.git",
+    "directory": "packages/react"
+  },
+  "keywords": [
+    "ai-chat",
+    "chat-widget",
+    "ai-agent",
+    "gemini",
+    "conversational-forms",
+    "web-component",
+    "react",
+    "nextjs",
+    "aish-li"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node ./scripts/write-cjs-entry.mjs",
+    "test": "node --test src/AiChatWidget.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}
