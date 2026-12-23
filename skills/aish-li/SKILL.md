@@ -34,7 +34,7 @@ Use this skill when adding an embeddable AI chat widget, streaming AI agent resp
 
 ### React / Next.js / TypeScript Wrapper
 
-Install the official zero-dependency package:
+Install the official zero-dependency [`@aish-li/react` npm package](https://www.npmjs.com/package/@aish-li/react):
 
 ```bash
 npm install @aish-li/react

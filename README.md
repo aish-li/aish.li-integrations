@@ -34,7 +34,7 @@ Before deploying to production, whitelist your site origin under [Widget Sites](
 
 ## Official Packages & Plugins
 
-- **React / Next.js (`@aish-li/react`)**: `npm install @aish-li/react` — SSR-safe wrapper with full JSX types in [`packages/react`](packages/react).
+- **React / Next.js ([`@aish-li/react` on npm](https://www.npmjs.com/package/@aish-li/react))**: `npm install @aish-li/react` — SSR-safe wrapper with full JSX types (source in [`packages/react`](packages/react)).
 - **WordPress Plugin**: [AI Chat Widget & Forms by AIsh.li](https://github.com/aish-li/ai-chat-widget-forms-wordpress-plugin) — settings page, sitewide footer embed, and `[aishli_chat]` shortcode (`GPL-2.0-or-later`).
 
 ## Repository Contents

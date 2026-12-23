@@ -1,5 +1,7 @@
 # @aish-li/react
 
+[![npm version](https://img.shields.io/npm/v/@aish-li/react)](https://www.npmjs.com/package/@aish-li/react)
+
 Official React and Next.js wrapper for the **[AIsh.li](https://aish.li)** `<ai-chat>` embeddable AI chat widget and JSON Schema conversational forms.
 
 - Zero runtime dependencies (loads `https://widget.aish.li/widget.js` asynchronously once)
@@ -56,6 +58,7 @@ Embedded `<ai-chat>` widgets run inside a sandboxed iframe restricted to your wh
 - [Chat Widgets Guide](https://aish.li/en/docs/widget)
 - [Integrations & Examples](https://aish.li/en/docs/integrations)
 - [GDPR Compliance Guide](https://aish.li/en/docs/gdpr)
+- [npm Package (`@aish-li/react`)](https://www.npmjs.com/package/@aish-li/react)
 - [GitHub Repository](https://github.com/aish-li/aish.li-integrations)
 
 ## License
