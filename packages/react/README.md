@@ -43,8 +43,8 @@ export function SupportWidget() {
 | `open` | `boolean` | `false` | Open the chat widget immediately on page load instead of starting minimized. |
 | `max` | `boolean` | `false` | Start maximized or allow fullscreen expansion. |
 | `dock` | `boolean` | `false` | Dock the expanded panel on the right on desktop viewports (`>= 1024px`). |
-| `history` | `'on' \| 'off' \| boolean` | `undefined` | Show or hide the session history menu button. |
 | `demo` | `string` | `undefined` | Pre-recorded offline demo JSON filename, e.g. `restaurant.en.json`. |
+| `pageContext` | `'on' \| 'off' \| boolean` | `undefined` (on by default) | Share the visitor's sanitized current page URL (`origin + pathname` only; query strings and hash fragments stripped). Pass `false` or `'off'` to disable. Only publicly accessible pages can be fetched by HTTP-enabled agents. |
 | `className` | `string` | `undefined` | Optional CSS class passed to the `<ai-chat>` custom element. |
 
 ## Helper Utility

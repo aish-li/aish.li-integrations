@@ -17,11 +17,14 @@ export interface AiChatWidgetProps {
   /** Dock the expanded panel on the right on desktop viewports (>= 1024px). */
   dock?: boolean;
 
-  /** Control the session history menu button ("on" | "off" | boolean). */
-  history?: 'on' | 'off' | boolean;
-
   /** Pre-recorded offline demo JSON filename, e.g. "restaurant.en.json". */
   demo?: string;
+
+  /**
+   * Share the visitor's sanitized current page URL (`origin + pathname` only; query strings and
+   * hash fragments are stripped). Enabled by default; pass `false` or `"off"` to opt out.
+   */
+  pageContext?: 'on' | 'off' | boolean;
 
   /** Optional CSS class passed to the <ai-chat> custom element. */
   className?: string;
@@ -32,8 +35,8 @@ type AiChatElementProps = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLEle
   open?: string;
   max?: string;
   dock?: string;
-  history?: 'on' | 'off';
   demo?: string;
+  'page-context'?: 'on' | 'off';
 };
 
 declare module 'react' {
@@ -74,10 +77,10 @@ export function ensureAiChatWidgetScript(src: string = WIDGET_SCRIPT_SRC): boole
   return true;
 }
 
-function normalizeHistoryProp(history: AiChatWidgetProps['history']): 'on' | 'off' | undefined {
-  if (history === true) return 'on';
-  if (history === false) return 'off';
-  return history;
+function normalizeOnOffProp(value: 'on' | 'off' | boolean | undefined): 'on' | 'off' | undefined {
+  if (value === true) return 'on';
+  if (value === false) return 'off';
+  return value;
 }
 
 /**
@@ -89,8 +92,8 @@ export function AiChatWidget({
   open = false,
   max = false,
   dock = false,
-  history,
   demo,
+  pageContext,
   className,
 }: AiChatWidgetProps) {
   useEffect(() => {
@@ -103,8 +106,8 @@ export function AiChatWidget({
       open={open ? '' : undefined}
       max={max ? '' : undefined}
       dock={dock ? '' : undefined}
-      history={normalizeHistoryProp(history)}
       demo={demo}
+      page-context={normalizeOnOffProp(pageContext)}
       className={className}
     />
   );

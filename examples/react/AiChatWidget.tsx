@@ -17,11 +17,14 @@ export interface AiChatWidgetProps {
   /** Dock the expanded panel on the right on desktop viewports (>= 1024px). */
   dock?: boolean;
 
-  /** Control the session history menu button ("on" | "off"). */
-  history?: "on" | "off";
-
   /** Pre-recorded offline demo JSON filename, e.g. "restaurant.en.json". */
   demo?: string;
+
+  /**
+   * Share the visitor's sanitized current page URL (`origin + pathname` only).
+   * Enabled by default; pass `"off"` to opt out.
+   */
+  pageContext?: "on" | "off";
 }
 
 type AiChatElementProps = DetailedHTMLProps<
@@ -32,8 +35,8 @@ type AiChatElementProps = DetailedHTMLProps<
   open?: string;
   max?: string;
   dock?: string;
-  history?: "on" | "off";
   demo?: string;
+  "page-context"?: "on" | "off";
 };
 
 declare module "react" {
@@ -61,8 +64,8 @@ export function AiChatWidget({
   open = false,
   max = false,
   dock = false,
-  history,
   demo,
+  pageContext,
 }: AiChatWidgetProps) {
   useEffect(() => {
     const existing = document.querySelector(
@@ -84,8 +87,8 @@ export function AiChatWidget({
       open={open ? "" : undefined}
       max={max ? "" : undefined}
       dock={dock ? "" : undefined}
-      history={history}
       demo={demo}
+      page-context={pageContext}
     />
   );
 }

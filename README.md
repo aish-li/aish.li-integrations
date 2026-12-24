@@ -30,7 +30,6 @@ Before deploying to production, whitelist your site origin under [Widget Sites](
 | `open`    | Opens the chat widget immediately on page load instead of starting minimized.                                                                                      |
 | `max`     | Starts the widget maximized (or allows fullscreen toggle expansion).                                                                                               |
 | `dock`    | Docks the expanded widget as a full-height right-hand side panel on desktop screens (`>= 1024px`), shifting page content left instead of overlapping.              |
-| `history` | Shows the session history menu button (`history`, `history="on"`, or `history="off"`).                                                                             |
 
 ## Official Packages & Plugins
 

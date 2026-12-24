@@ -85,21 +85,36 @@ test("AiChatWidget renders <ai-chat> attributes cleanly under SSR", () => {
       open: true,
       max: true,
       dock: true,
-      history: true,
       demo: "restaurant.en.json",
       className: "custom-widget",
     }),
   );
   assert.equal(
     configured,
-    '<ai-chat agent="acme/support" open="" max="" dock="" history="on" demo="restaurant.en.json" class="custom-widget"></ai-chat>',
+    '<ai-chat agent="acme/support" open="" max="" dock="" demo="restaurant.en.json" class="custom-widget"></ai-chat>',
   );
 
-  const historyOff = renderToStaticMarkup(
-    React.createElement(AiChatWidget, { agent: "acme/support", history: false }),
+  const pageContextFalse = renderToStaticMarkup(
+    React.createElement(AiChatWidget, { agent: "acme/support", pageContext: false }),
   );
   assert.equal(
-    historyOff,
-    '<ai-chat agent="acme/support" history="off"></ai-chat>',
+    pageContextFalse,
+    '<ai-chat agent="acme/support" page-context="off"></ai-chat>',
+  );
+
+  const pageContextOff = renderToStaticMarkup(
+    React.createElement(AiChatWidget, { agent: "acme/support", pageContext: "off" }),
+  );
+  assert.equal(
+    pageContextOff,
+    '<ai-chat agent="acme/support" page-context="off"></ai-chat>',
+  );
+
+  const pageContextTrue = renderToStaticMarkup(
+    React.createElement(AiChatWidget, { agent: "acme/support", pageContext: true }),
+  );
+  assert.equal(
+    pageContextTrue,
+    '<ai-chat agent="acme/support" page-context="on"></ai-chat>',
   );
 });
