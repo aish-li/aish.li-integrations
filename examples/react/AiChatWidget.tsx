@@ -25,6 +25,12 @@ export interface AiChatWidgetProps {
    * Enabled by default; pass `"off"` to opt out.
    */
   pageContext?: "on" | "off";
+
+  /**
+   * Color theme for the embedded widget. Defaults to `"auto"` (follows visitor OS
+   * `prefers-color-scheme`); pass `"light"` or `"dark"` to force a fixed theme.
+   */
+  theme?: "auto" | "light" | "dark";
 }
 
 type AiChatElementProps = DetailedHTMLProps<
@@ -37,6 +43,7 @@ type AiChatElementProps = DetailedHTMLProps<
   dock?: string;
   demo?: string;
   "page-context"?: "on" | "off";
+  theme?: "auto" | "light" | "dark";
 };
 
 declare module "react" {
@@ -66,6 +73,7 @@ export function AiChatWidget({
   dock = false,
   demo,
   pageContext,
+  theme,
 }: AiChatWidgetProps) {
   useEffect(() => {
     const existing = document.querySelector(
@@ -89,6 +97,7 @@ export function AiChatWidget({
       dock={dock ? "" : undefined}
       demo={demo}
       page-context={pageContext}
+      theme={theme}
     />
   );
 }

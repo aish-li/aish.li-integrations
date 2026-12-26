@@ -117,4 +117,14 @@ test("AiChatWidget renders <ai-chat> attributes cleanly under SSR", () => {
     pageContextTrue,
     '<ai-chat agent="acme/support" page-context="on"></ai-chat>',
   );
+
+  for (const theme of ["light", "dark", "auto"]) {
+    const themed = renderToStaticMarkup(
+      React.createElement(AiChatWidget, { agent: "acme/support", theme }),
+    );
+    assert.equal(
+      themed,
+      `<ai-chat agent="acme/support" theme="${theme}"></ai-chat>`,
+    );
+  }
 });

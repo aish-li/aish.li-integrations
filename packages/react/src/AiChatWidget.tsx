@@ -4,6 +4,8 @@ import { useEffect, type DetailedHTMLProps, type HTMLAttributes } from 'react';
 
 export const WIDGET_SCRIPT_SRC = 'https://widget.aish.li/widget.js';
 
+export type AiChatTheme = 'auto' | 'light' | 'dark';
+
 export interface AiChatWidgetProps {
   /** Agent identifier, e.g. "demo/restaurant" or "your-account/your-agent". */
   agent: string;
@@ -26,6 +28,12 @@ export interface AiChatWidgetProps {
    */
   pageContext?: 'on' | 'off' | boolean;
 
+  /**
+   * Color theme for the embedded widget. Defaults to `'auto'` (follows the visitor's OS
+   * `prefers-color-scheme`); pass `'light'` or `'dark'` to force a fixed theme.
+   */
+  theme?: AiChatTheme;
+
   /** Optional CSS class passed to the <ai-chat> custom element. */
   className?: string;
 }
@@ -37,6 +45,7 @@ type AiChatElementProps = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLEle
   dock?: string;
   demo?: string;
   'page-context'?: 'on' | 'off';
+  theme?: AiChatTheme;
 };
 
 declare module 'react' {
@@ -94,6 +103,7 @@ export function AiChatWidget({
   dock = false,
   demo,
   pageContext,
+  theme,
   className,
 }: AiChatWidgetProps) {
   useEffect(() => {
@@ -108,6 +118,7 @@ export function AiChatWidget({
       dock={dock ? '' : undefined}
       demo={demo}
       page-context={normalizeOnOffProp(pageContext)}
+      theme={theme}
       className={className}
     />
   );

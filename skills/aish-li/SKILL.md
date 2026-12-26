@@ -31,6 +31,7 @@ Use this skill when adding an embeddable AI chat widget, streaming AI agent resp
 - `max`: Starts maximized or enables fullscreen toggle expansion.
 - `dock`: Docks the expanded widget as a full-height right-hand side panel on desktop screens (`>= 1024px`), shifting page content left instead of overlapping.
 - `page-context`: Controls whether the widget shares the visitor's sanitized current page URL (`origin + pathname` only — query strings `?…` and hash fragments `#…` are stripped client- and server-side). Enabled by default; set `page-context="off"` to disable on sensitive pages. Agents with `http-text` or `http-get` can fetch publicly accessible pages only (never login-gated pages).
+- `theme`: Color theme for the embedded widget: `auto` (default, follows visitor OS `prefers-color-scheme`), `light`, or `dark`. Updating the attribute switches the theme live without reloading the iframe.
 
 ### React / Next.js / TypeScript Wrapper
 
@@ -40,7 +41,7 @@ Install the official zero-dependency [`@aish-li/react` npm package](https://www.
 npm install @aish-li/react
 ```
 
-Or load `https://widget.aish.li/widget.js` once inside `useEffect` (or your framework's client-only mount hook) and declare the `'ai-chat'` intrinsic JSX element so TypeScript validates `agent`, `open`, `max`, `dock`, `demo`, and `page-context` (`pageContext` prop in `@aish-li/react`) attributes cleanly. Pass boolean HTML attributes as `open ? '' : undefined` so false attributes are omitted from the DOM.
+Or load `https://widget.aish.li/widget.js` once inside `useEffect` (or your framework's client-only mount hook) and declare the `'ai-chat'` intrinsic JSX element so TypeScript validates `agent`, `open`, `max`, `dock`, `demo`, `page-context` (`pageContext` prop in `@aish-li/react`), and `theme` attributes cleanly. Pass boolean HTML attributes as `open ? '' : undefined` so false attributes are omitted from the DOM.
 
 ### WordPress
 
